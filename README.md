@@ -4,25 +4,22 @@ Multivariate time series forecasting on the UCI Household Electric Power Consump
 
 ## Overview
 
-This project forecasts the next 24 minutes of household electricity usage across 7 features, given the past 24 minutes as input. The model achieves an overall normalized MAE of **0.0299**, well below the target threshold of 0.055.
+This project forecasts the next 24 minutes of household electricity consumption across 7 features given the past 24 minutes as input. The model achieves an overall normalized MAE of **0.0299**, significantly below the target threshold of 0.055.
 
-**Dataset:** [UCI ML — Household Electric Power Consumption](https://www.kaggle.com/datasets/uciml/electric-power-consumption-data-set)
-**Period:** December 2006 – November 2010 (2,075,259 minute-level readings)
+- **Dataset:** [UCI ML — Household Electric Power Consumption](https://www.kaggle.com/datasets/uciml/electric-power-consumption-data-set)
+- **Period:** December 2006 – November 2010 (2,075,259 minute-level readings)
+- **Task:** Multivariate sequence-to-sequence forecasting
 
-## Features
+## Model Architecture
 
-- Global active power, reactive power, voltage, intensity
-- Sub-metering 1, 2, 3 (kitchen, laundry, water heater/AC)
-
-## Methodology
-
-| Step | Details |
-|------|---------|
-| Preprocessing | Linear interpolation for missing values, MinMaxScaler (fit on train only) |
-| Windowing | Sliding window: 24 past steps → 24 future steps |
-| Architecture | Conv1D (causal) + MaxPooling + LSTM x2 + Dense + Reshape |
-| Training | Adam (lr=1e-3), EarlyStopping, ReduceLROnPlateau |
-| Split | 80% train / 20% validation |
+| Component | Details |
+|-----------|---------|
+| Feature Extraction | Conv1D (causal, 64 filters, kernel=3) + MaxPooling1D |
+| Temporal Modeling | LSTM (64 units) + LSTM (32 units) |
+| Output | Dense + Reshape to (N_future, N_features) |
+| Loss | Mean Absolute Error (MAE) |
+| Optimizer | Adam (lr=1e-3) |
+| Callbacks | EarlyStopping, ReduceLROnPlateau |
 
 ## Results
 
@@ -41,28 +38,38 @@ This project forecasts the next 24 minutes of household electricity usage across
 
 ```
 household-electric-power/
-├── household-electric-power.ipynb   # Main notebook
-├── household_power_consumption.txt  # Dataset (raw)
+├── notebooks/
+│   └── household-electric-power.ipynb   # Main analysis and training notebook
+├── models/                              # Saved model weights (generated on run)
+├── figures/                             # Saved plots (generated on run)
 ├── requirements.txt
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
 ## Getting Started
 
 ```bash
-# Create virtual environment
+# Clone the repository
+git clone https://github.com/<your-username>/household-power-forecasting.git
+cd household-power-forecasting
+
+# Create and activate virtual environment
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
+# Windows
+.venv\Scripts\activate
+# Linux / macOS
+source .venv/bin/activate
 
 # Install dependencies
 pip install -r requirements.txt
 
-# Run notebook
-jupyter notebook household-electric-power.ipynb
+# Launch the notebook
+jupyter notebook notebooks/household-electric-power.ipynb
 ```
 
-> **Note:** The dataset can also be downloaded automatically via the Kaggle API. Ensure your `kaggle.json` credentials are in place before running the notebook.
+> **Dataset:** The raw data file (`household_power_consumption.txt`) is excluded from this repository due to its size (~127 MB). It will be downloaded automatically via the Kaggle API when the notebook is executed. Ensure your `kaggle.json` credentials are configured before running.
 
 ## Requirements
 
-See [requirements.txt](requirements.txt) for full dependency list.
+Python 3.10+ is recommended. See [requirements.txt](requirements.txt) for the full dependency list.

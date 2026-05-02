@@ -3,11 +3,11 @@
 venv/
 env/
 
-# Jupyter
+# Jupyter checkpoints
 .ipynb_checkpoints/
-*.ipynb_checkpoints
+**/.ipynb_checkpoints
 
-# Dataset (large file — download via Kaggle API)
+# Dataset (large files — download via Kaggle API)
 *.txt
 *.zip
 *.csv
@@ -16,7 +16,16 @@ env/
 kaggle.json
 .kaggle/
 
-# Python
+# Saved model artifacts
+models/*.h5
+models/*.keras
+models/*.ckpt
+models/saved_model/
+figures/*.png
+figures/*.jpg
+figures/*.svg
+
+# Python bytecode
 __pycache__/
 *.py[cod]
 *.pyo
@@ -26,16 +35,10 @@ __pycache__/
 dist/
 build/
 
-# OS
+# OS artifacts
 .DS_Store
 Thumbs.db
 
 # IDE
 .vscode/
 .idea/
-
-# Model checkpoints
-*.h5
-*.keras
-*.ckpt
-saved_model/

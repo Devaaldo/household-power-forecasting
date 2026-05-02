@@ -39,13 +39,16 @@ This project forecasts the next 24 minutes of household electricity consumption 
 ```
 household-electric-power/
 ├── notebooks/
-│   └── household-electric-power.ipynb   # Main analysis and training notebook
+│   ├── household-electric-power.ipynb   # Main analysis and training notebook
+│   └── household_power_consumption.txt  # Dataset (auto-downloaded via Kaggle API)
 ├── models/                              # Saved model weights (generated on run)
 ├── figures/                             # Saved plots (generated on run)
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
+
+> **Note:** The dataset file is excluded from this repository via `.gitignore` due to its size (~127 MB). It is downloaded automatically by the notebook on first run via the Kaggle API.
 
 ## Getting Started
 
@@ -64,11 +67,12 @@ source .venv/bin/activate
 # Install dependencies
 pip install -r requirements.txt
 
-# Launch the notebook
-jupyter notebook notebooks/household-electric-power.ipynb
+# Launch the notebook (run from the notebooks/ directory)
+cd notebooks
+jupyter notebook household-electric-power.ipynb
 ```
 
-> **Dataset:** The raw data file (`household_power_consumption.txt`) is excluded from this repository due to its size (~127 MB). It will be downloaded automatically via the Kaggle API when the notebook is executed. Ensure your `kaggle.json` credentials are configured before running.
+> **Kaggle API:** The notebook downloads the dataset automatically using the Kaggle API. Ensure your `kaggle.json` credentials are configured at `~/.kaggle/kaggle.json` before running.
 
 ## Requirements
 
